@@ -29,5 +29,9 @@ Rscript tests/test-pooled-adapter.R "$work/fixture.rds"
 ```
 
 This tests the default one-category path, conflicting saved fields, all three
-pooled aggregation methods and the root-level handoff. It is separate from
-the dependency-light contract suite.
+pooled aggregation methods and the root-level handoff. A temporary copy has
+one missing category in D1, group A. With a minimum of two cells, the
+Monocytes profile retains two cells and the pooled profile retains three.
+The test checks the exact per-gene contribution of the unannotated cell and
+confirms the other seven count profiles are unchanged. Run this separately
+from the dependency-light contract suite.
