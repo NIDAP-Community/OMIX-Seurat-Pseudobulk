@@ -4,6 +4,11 @@
 
 ### Added
 
+- Staged pooled mode and conditional category inputs for canonical 0.7.0.
+  The new export and an updated conversion runtime are pending.
+- Restored the workflow input declaration for the currently attached Seurat
+  object and the environment definition matching the existing Dockerfile.
+
 - Synchronized the managed export and Code Ocean translation with canonical
   OMIX Seurat Pseudobulk `0.6.0`, interface `2`, at `bf27e101`. The adapter
   now uses cell-category terminology and exposes the renamed interface and

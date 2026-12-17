@@ -15,3 +15,19 @@ They do **not** restore a representative Seurat object or validate Code Ocean.
 Before release, the exact merged commit must run all three aggregation modes
 in Code Ocean, including supported legacy `SCTAssay` restoration, and the raw
 and continuous bundles must be consumed by their documented downstream tools.
+
+## Pooled integration
+
+After the 0.7.0 export, use full Seurat and OmixSeurat >= 0.5.0. Generate a
+temporary synthetic RDS from the matching OMIX checkout and exercise the
+actual adapter entry point from the adapter root.
+
+```bash
+work=$(mktemp -d)
+Rscript "$OMIX_ROOT/modules/OMIX-Seurat-Pseudobulk/tests/fixtures/generate_synthetic_seurat_fixture.R" "$work/fixture.rds"
+Rscript tests/test-pooled-adapter.R "$work/fixture.rds"
+```
+
+This tests the default one-category path, conflicting saved fields, all three
+pooled aggregation methods and the root-level handoff. It is separate from
+the dependency-light contract suite.

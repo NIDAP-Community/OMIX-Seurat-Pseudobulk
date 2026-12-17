@@ -1,9 +1,9 @@
 metadata_version: 1
 name: OMIX Seurat Pseudobulk
 description: >-
-  Converts one selected, selected-set, or all retained cell categories in a
-  serialized Seurat object into aligned donor-level count or
-  continuous-expression tables and downstream routing manifests.
+  Creates donor-level counts or expression means from a Seurat object.
+  Pool retained cells within each donor and group or create separate
+  bundles for one, selected or all cell categories.
 tags:
   - single-cell
   - Seurat

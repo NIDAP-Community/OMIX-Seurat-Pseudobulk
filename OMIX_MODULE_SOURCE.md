@@ -55,6 +55,15 @@ downstream statistical model.
   `tests/test-source-parity.py`.
 - **Host-side drift:** None in this initial export.
 
+## Pending pooled-mode promotion
+
+The panel and entry point stage `pooled` for canonical 0.7.0, interface 2.
+The managed source above remains pinned to 0.6.0 until the canonical change
+is merged and exported. Replace the source and summary references together
+at promotion. Require a validated conversion image containing OmixSeurat
+0.5.0 or later before enabling pooled runs on Code Ocean. The existing v3
+image contains 0.4.0. No pooled platform run or release is claimed.
+
 ## Interface translation
 
 All canonical user-settable fields retain their schema names and defaults.
@@ -64,9 +73,9 @@ selectors. The RDS can also be resolved from exactly one `.rds` below `/data`.
 adapter. Comma-delimited App Panel values for `metadata_columns` and
 `cell_filter_values` are translated to the canonical character-vector
 arguments without changing their contents. The App Panel cannot express
-conditional required fields, so its descriptions identify that `cell_category` is
-required in `one` mode and `cell_category_selection` in `selected` mode; the
-adapter enforces both conditions before sourcing the scientific function.
+conditional required fields. The adapter requires `cell_category_column`
+outside `pooled`, `cell_category` only in `one`, and `cell_category_selection`
+only in `selected`. All three fields must be blank for `pooled`.
 
 The adapter does not add a second aggregation method, infer metadata fields,
 pool cell categories, or run a downstream statistical model. In selected/all mode,

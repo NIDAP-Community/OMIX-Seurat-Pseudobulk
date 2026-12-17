@@ -12,7 +12,7 @@ panel = json.loads(panel_text)
 assert panel["named_parameters"] is True
 assert "help_text" not in panel_text
 metadata_text = Path("metadata/metadata.yml").read_text()
-assert "selected-set, or all retained cell categories" in metadata_text
+assert "Pool retained cells" in metadata_text and "one, selected or all" in metadata_text
 # A workflow-ready capsule declares the same representative asset both as an
 # attached `/data` mount and as a visible, replaceable workflow input node.
 datasets = json.loads(Path(".codeocean/datasets.json").read_text())
@@ -29,8 +29,8 @@ expected = [
     "seurat_rds",
     "donor_column",
     "group_column",
-    "cell_category_column",
     "cell_category_mode",
+    "cell_category_column",
     "cell_category",
     "cell_category_selection",
     "metadata_columns",
@@ -73,13 +73,15 @@ for name, default in expected_defaults.items():
         actual,
     )
 
-for name in ["donor_column", "group_column", "cell_category_column"]:
+for name in ["donor_column", "group_column"]:
     assert by_name[name]["required"] is True
     assert "default_value" not in by_name[name]
 
 assert by_name["seurat_rds"]["type"] == "file"
 assert by_name["cell_category_mode"]["default_value"] == "one"
-assert by_name["cell_category_mode"]["extra_data"] == ["one", "selected", "all"]
+assert by_name["cell_category_mode"]["extra_data"] == ["one", "selected", "all", "pooled"]
+assert "required" not in by_name["cell_category_column"]
+assert "Leave blank for pooled" in by_name["cell_category_column"]["description"]
 assert by_name["cell_category"]["type"] == "text"
 assert "required" not in by_name["cell_category"]
 assert by_name["cell_category_selection"]["type"] == "file"
@@ -101,6 +103,8 @@ for collection_output in [
 ]:
     assert collection_output in result_names
 for message in [
+    "--cell_category_column is required outside pooled mode.",
+    "Omit --cell_category_column in pooled mode.",
     "--cell_category is required when --cell_category_mode one.",
     "--cell_category_selection is required when --cell_category_mode selected.",
     "--cell_category is only valid when --cell_category_mode one.",
