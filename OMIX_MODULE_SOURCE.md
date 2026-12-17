@@ -19,12 +19,13 @@
 | Adapter release tag | **Pending** representative platform validation and explicit approval. |
 | Platform release | **Pending** Code Ocean capsule creation, validation, and release approval. |
 | Canonical runtime profile | `r-seurat-conversion` |
-| Published OMIX runtime | `ghcr.io/nidap-community/omix-r-seurat-conversion:r4.4.3-v3`; immutable public identity `ghcr.io/nidap-community/omix-r-seurat-conversion@sha256:23dea282248fa4335c60f9b87538be04929acba67a10047267a0a31bd2e8391c` |
-| Runtime source commit | [`98df6d452538cc896d534e11aae4eb6a761b7f9f`](https://github.com/NIDAP-Community/OMIX/commit/98df6d452538cc896d534e11aae4eb6a761b7f9f) |
-| Runtime lockfile | `starter-environments/r-seurat-conversion/renv.lock` at runtime source commit `98df6d452538cc896d534e11aae4eb6a761b7f9f`; SHA-256 `a0af1162d74d10fcf8cda9313e67b9db575d72adc04ed9b9d56f4909d0b08b29` |
-| Runtime publication evidence | [GitHub Actions run 40106621939](https://github.com/NIDAP-Community/OMIX/actions/runs/40106621939) |
-| Runtime verification evidence | [GitHub Actions run 40110151312](https://github.com/NIDAP-Community/OMIX/actions/runs/40110151312) |
-| Adapter-selected base image | `codeocean/omix-r-seurat-conversion:r4.4.3-v3` |
+| Published OMIX runtime | `ghcr.io/nidap-community/omix-r-seurat-conversion:r4.4.3-v4`; immutable public identity `ghcr.io/nidap-community/omix-r-seurat-conversion@sha256:db759bef24f361f9da8788293252ab57d904646b92981e325db5cbcc8b65a98a` |
+| Runtime source commit | [`4c9227596b577d7714c6f813cf81ce6b8e6a5504`](https://github.com/NIDAP-Community/OMIX/commit/4c9227596b577d7714c6f813cf81ce6b8e6a5504) |
+| Runtime lockfile | `starter-environments/r-seurat-conversion/renv.lock` at runtime source commit `4c9227596b577d7714c6f813cf81ce6b8e6a5504`; SHA-256 `a0af1162d74d10fcf8cda9313e67b9db575d72adc04ed9b9d56f4909d0b08b29` |
+| Runtime publication evidence | [GitHub Actions run 50156395360](https://github.com/NIDAP-Community/OMIX/actions/runs/50156395360) |
+| Runtime verification evidence | [GitHub Actions run 50161959537](https://github.com/NIDAP-Community/OMIX/actions/runs/50161959537) |
+| Exact downstream handoff | [GitHub Actions run 50161965230](https://github.com/NIDAP-Community/OMIX/actions/runs/50161965230) |
+| Adapter-selected base image | `codeocean/omix-r-seurat-conversion:r4.4.3-v4` |
 | Code Ocean environment identity | **Pending** import and immutable resolution in Code Ocean; it is not inferred from GHCR. |
 | Capsule run | **Pending** representative validation of all three aggregation modes. |
 | Syncweaver mapping | `.syncweaver-lock.json` **Pending** generation by Syncweaver; the initial interim Harbor export and hashes are recorded below. |
@@ -53,12 +54,12 @@ single bundle alongside the existing label-specific modes.
   `tests/test-source-parity.py`.
 - **Host-side drift:** None in this initial export.
 
-## Pending pooled-mode runtime
+## Pooled-mode runtime
 
-The managed export includes pooled mode. Deployment requires a validated
-conversion image containing OmixSeurat 0.5.0 or later. The current v3 image
-contains 0.4.0 and supports the existing category-specific modes only.
-The new runtime digest, Code Ocean run and release remain **Pending**.
+The published conversion image packages OmixSeurat 0.5.0. The public digest
+above identifies the Linux image verified by GitHub Actions. The internal
+Code Ocean tag must be imported and checked against that digest before
+deployment. The v3 environment lacks pooled-mode support.
 
 ## Interface translation
 

@@ -71,9 +71,9 @@ annotations. Clear any saved category settings first. Optional filters apply
 before pooling and the minimum-cell threshold applies to the combined profile.
 Pooled differences can reflect both cell composition and expression changes.
 
-**Deployment status** — This branch includes the 0.7.0 export. Pooled runs
-require a new conversion runtime with OmixSeurat 0.5.0 or later. The pinned
-v3 image contains 0.4.0 and supports only the existing category-specific modes.
+**Deployment status** — This branch targets the v4 conversion runtime
+with OmixSeurat 0.5.0. Pooled runs require that image in Code Ocean.
+Import and platform validation are pending.
 
 The feature identifier is fixed to `GeneName` so that every output bundle
 matches the downstream OMIX DEG and Limma handoff contracts.
@@ -114,15 +114,15 @@ L2P Multi.
 
 - **Runtime profile:** `r-seurat-conversion`
 - **Published OMIX image:**
-  `ghcr.io/nidap-community/omix-r-seurat-conversion@sha256:23dea282248fa4335c60f9b87538be04929acba67a10047267a0a31bd2e8391c`
+  `ghcr.io/nidap-community/omix-r-seurat-conversion@sha256:db759bef24f361f9da8788293252ab57d904646b92981e325db5cbcc8b65a98a`
 - **Code Ocean selection:**
-  `codeocean/omix-r-seurat-conversion:r4.4.3-v3`
+  `codeocean/omix-r-seurat-conversion:r4.4.3-v4`
 - **Canonical source and pending platform evidence:**
   [OMIX_MODULE_SOURCE.md](OMIX_MODULE_SOURCE.md)
 
 The managed function matches canonical module `0.7.0`, interface 2.
 The public GHCR digest and the imported Code Ocean environment identity
-require separate verification. The pooled runtime and all current-candidate
+require separate verification. Code Ocean import and current-candidate
 platform runs remain pending. Record the input asset, parameters, adapter
 commit and verified runtime identity for each analysis.
 

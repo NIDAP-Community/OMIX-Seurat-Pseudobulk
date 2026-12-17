@@ -8,7 +8,7 @@ bash tests/run-tests.sh
 
 These checks cover R syntax, unambiguous RDS discovery, comma-separated
 parameter translation, all three canonical output-bundle routes, App Panel
-bindings, selected/all cell-category collection controls, v3 runtime selection,
+bindings, selected/all cell-category collection controls, v4 runtime selection,
 adapter-summary provenance constants, and managed-source hashes.
 
 They do **not** restore a representative Seurat object or validate Code Ocean.
@@ -18,7 +18,11 @@ and continuous bundles must be consumed by their documented downstream tools.
 
 ## Pooled integration
 
-Use full Seurat and OmixSeurat >= 0.5.0. Generate a
+The pooled integration job uses the published v4 digest and the fixture
+generator from the same canonical revision as the managed export. It exercises
+the adapter entry point on Linux. Code Ocean validation remains separate.
+
+For local testing use full Seurat and OmixSeurat >= 0.5.0. Generate a
 temporary synthetic RDS from the matching OMIX checkout and exercise the
 actual adapter entry point from the adapter root.
 

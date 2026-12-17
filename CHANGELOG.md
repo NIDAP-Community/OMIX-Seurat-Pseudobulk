@@ -6,7 +6,7 @@
 
 - Added pooled mode and conditional category inputs with the complete
   canonical 0.7.0 export from `8bce112a`, interface 2. Pooled deployment
-  requires an updated conversion runtime with OmixSeurat 0.5.0 or later.
+  requires OmixSeurat 0.5.0 or later.
 - Restored the workflow input declaration for the currently attached Seurat
   object and the environment definition matching the existing Dockerfile.
 
@@ -27,6 +27,10 @@
   App Panel parity, and canonical source hashes.
 
 ### Changed
+
+- Updated the environment definition, Dockerfile, deployment record and
+  summary to r4.4.3-v4. The published image includes OmixSeurat 0.5.0.
+  Code Ocean import and validation remain pending.
 
 - Updated the Code Ocean base-image selection and runtime provenance to the
   published `r-seurat-conversion:r4.4.3-v3` immutable image. This deployment
@@ -55,5 +59,5 @@
 
 Current-candidate Seurat-object Code Ocean runs, imported-environment identity,
 cross-environment equivalence, downstream DEG/Limma consumption, adapter
-version/tag, and platform release remain pending. Historical v1- and
-v2-runtime runs do not validate this `0.5.0`/v3 candidate.
+version/tag, and platform release remain pending. Historical runs with older
+runtimes do not validate the 0.7.0 export on v4.

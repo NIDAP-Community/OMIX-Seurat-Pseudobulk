@@ -72,7 +72,7 @@ stopifnot(
   "Canonical source: 8bce112a5fe988564d10de73b3b471b4b9523445" %in% summary_lines,
   paste0(
     "Published runtime: ghcr.io/nidap-community/omix-r-seurat-conversion@",
-    "sha256:23dea282248fa4335c60f9b87538be04929acba67a10047267a0a31bd2e8391c"
+    "sha256:db759bef24f361f9da8788293252ab57d904646b92981e325db5cbcc8b65a98a"
   ) %in% summary_lines,
   "Code Ocean environment identity: pending platform resolution" %in% summary_lines
 )
