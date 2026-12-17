@@ -4,8 +4,9 @@
 
 ### Added
 
-- Staged pooled mode and conditional category inputs for canonical 0.7.0.
-  The new export and an updated conversion runtime are pending.
+- Added pooled mode and conditional category inputs with the complete
+  canonical 0.7.0 export from `8bce112a`, interface 2. Pooled deployment
+  requires an updated conversion runtime with OmixSeurat 0.5.0 or later.
 - Restored the workflow input declaration for the currently attached Seurat
   object and the environment definition matching the existing Dockerfile.
 

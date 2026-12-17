@@ -5,8 +5,8 @@ import re
 from pathlib import Path
 
 
-expected_commit = "bf27e1011cab40c608593b5cc3c997617a377ed2"
-expected_hash = "4bb0d9760aad6283abba14930dcc3f0f54a41006faf5624dfa209cbaa6e9933e"
+expected_commit = "8bce112a5fe988564d10de73b3b471b4b9523445"
+expected_hash = "93b8568a812d29c7eab2828694601e5696b6f919a7172432ccbf6ed25e027eed"
 expected_runtime_digest = (
     "sha256:23dea282248fa4335c60f9b87538be04929acba67a10047267a0a31bd2e8391c"
 )

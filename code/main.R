@@ -111,14 +111,8 @@ common_arguments <- list(
 )
 
 if (opt$cell_category_mode %in% c("one", "pooled")) {
-  if (pooled) {
-    if (!"cell_category_mode" %in% names(formals(omix_seurat_pseudobulk))) {
-      stop("Pooled mode requires the OMIX Seurat Pseudobulk 0.7.0 export.", call. = FALSE)
-    }
-    common_arguments$cell_category_mode <- "pooled"
-  } else {
-    common_arguments$cell_category <- opt$cell_category
-  }
+  common_arguments$cell_category_mode <- opt$cell_category_mode
+  if (!pooled) common_arguments$cell_category <- opt$cell_category
   result <- do.call(omix_seurat_pseudobulk, common_arguments)
   result_message <- paste(
     basename(result$matrix_path),

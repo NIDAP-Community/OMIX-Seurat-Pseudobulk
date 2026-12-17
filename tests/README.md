@@ -18,7 +18,7 @@ and continuous bundles must be consumed by their documented downstream tools.
 
 ## Pooled integration
 
-After the 0.7.0 export, use full Seurat and OmixSeurat >= 0.5.0. Generate a
+Use full Seurat and OmixSeurat >= 0.5.0. Generate a
 temporary synthetic RDS from the matching OMIX checkout and exercise the
 actual adapter entry point from the adapter root.
 

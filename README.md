@@ -71,9 +71,9 @@ annotations. Clear any saved category settings first. Optional filters apply
 before pooling and the minimum-cell threshold applies to the combined profile.
 Pooled differences can reflect both cell composition and expression changes.
 
-**Deployment status** — `pooled` requires the canonical 0.7.0 export and an
-OmixSeurat 0.5.0 or newer runtime. These are pending. The pinned v3 image
-includes OmixSeurat 0.4.0.
+**Deployment status** — This branch includes the 0.7.0 export. Pooled runs
+require a new conversion runtime with OmixSeurat 0.5.0 or later. The pinned
+v3 image contains 0.4.0 and supports only the existing category-specific modes.
 
 The feature identifier is fixed to `GeneName` so that every output bundle
 matches the downstream OMIX DEG and Limma handoff contracts.
@@ -120,18 +120,11 @@ L2P Multi.
 - **Canonical source and pending platform evidence:**
   [OMIX_MODULE_SOURCE.md](OMIX_MODULE_SOURCE.md)
 
-Canonical module `0.6.0`, interface 2 adds the reviewed generic cell-category
-collection interface and records categories dropped after sparse-profile
-filtering.
-The adapter exports its managed function byte-for-byte and preserves the
-existing `r-seurat-conversion:r4.4.3-v3` runtime selection.
-
-The public GHCR digest and the imported Code Ocean environment identity are
-separate facts. The Code Ocean identity and all current-candidate platform
-runs remain pending until the v3 environment is imported, resolved, and used
-for the required validation. Historical v1 runs are not equivalence evidence
-for this candidate. Record the input-asset version, selected parameters,
-adapter commit, and complete runtime identity for a reproducible result.
+The managed function matches canonical module `0.7.0`, interface 2.
+The public GHCR digest and the imported Code Ocean environment identity
+require separate verification. The pooled runtime and all current-candidate
+platform runs remain pending. Record the input asset, parameters, adapter
+commit and verified runtime identity for each analysis.
 
 ## Troubleshooting and limitations
 

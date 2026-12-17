@@ -4,11 +4,11 @@
 
 - **Module:** [OMIX Seurat Pseudobulk](https://github.com/NIDAP-Community/OMIX/tree/main/modules/OMIX-Seurat-Pseudobulk)
 - **Canonical path:** `modules/OMIX-Seurat-Pseudobulk/`
-- **Canonical module version:** `0.6.0`
+- **Canonical module version:** `0.7.0`
 - **Canonical interface version:** `2`
 - **Canonical release tag:** **Pending** — no validated namespaced module tag is established.
-- **Canonical source reference:** [`bf27e1011cab40c608593b5cc3c997617a377ed2`](https://github.com/NIDAP-Community/OMIX/commit/bf27e1011cab40c608593b5cc3c997617a377ed2)
-- **Interface schema:** [schemas/interface.yml](https://github.com/NIDAP-Community/OMIX/blob/bf27e1011cab40c608593b5cc3c997617a377ed2/modules/OMIX-Seurat-Pseudobulk/schemas/interface.yml)
+- **Canonical source reference:** [`8bce112a5fe988564d10de73b3b471b4b9523445`](https://github.com/NIDAP-Community/OMIX/commit/8bce112a5fe988564d10de73b3b471b4b9523445)
+- **Interface schema:** [schemas/interface.yml](https://github.com/NIDAP-Community/OMIX/blob/8bce112a5fe988564d10de73b3b471b4b9523445/modules/OMIX-Seurat-Pseudobulk/schemas/interface.yml)
 - **Module contract:** [OMIX module contract](https://github.com/NIDAP-Community/OMIX/blob/main/docs/module-contract.md)
 
 ## Adapter release record
@@ -36,14 +36,12 @@ environment identity, capsule run, and platform release are separate facts.
 
 | Canonical file | Adapter copy | SHA-256 | Purpose |
 | --- | --- | --- | --- |
-| `R/Seurat_Pseudobulk.R` | `code/functions/Seurat_Pseudobulk.R` | `4bb0d9760aad6283abba14930dcc3f0f54a41006faf5624dfa209cbaa6e9933e` | Canonical aggregation and single/selected/all cell-category collection output-bundle implementation |
+| `R/Seurat_Pseudobulk.R` | `code/functions/Seurat_Pseudobulk.R` | `93b8568a812d29c7eab2828694601e5696b6f919a7172432ccbf6ed25e027eed` | Canonical aggregation and single, pooled and collection bundles |
 
 The complete canonical `R/` tree contains this one file at the recorded source
 commit. The adapter copy is byte-identical; no formatting or behavioral edit
-was applied. The `0.6.0` interface-2 implementation is a byte-identical
-canonical export. It uses generic cell-category names, records categories
-dropped for retaining fewer than two groups, and never pools cells or fits a
-downstream statistical model.
+was applied. Version 0.7.0 retains interface 2 and adds an explicit pooled
+single bundle alongside the existing label-specific modes.
 
 ## Syncweaver mapping
 
@@ -55,14 +53,12 @@ downstream statistical model.
   `tests/test-source-parity.py`.
 - **Host-side drift:** None in this initial export.
 
-## Pending pooled-mode promotion
+## Pending pooled-mode runtime
 
-The panel and entry point stage `pooled` for canonical 0.7.0, interface 2.
-The managed source above remains pinned to 0.6.0 until the canonical change
-is merged and exported. Replace the source and summary references together
-at promotion. Require a validated conversion image containing OmixSeurat
-0.5.0 or later before enabling pooled runs on Code Ocean. The existing v3
-image contains 0.4.0. No pooled platform run or release is claimed.
+The managed export includes pooled mode. Deployment requires a validated
+conversion image containing OmixSeurat 0.5.0 or later. The current v3 image
+contains 0.4.0 and supports the existing category-specific modes only.
+The new runtime digest, Code Ocean run and release remain **Pending**.
 
 ## Interface translation
 
@@ -77,8 +73,8 @@ conditional required fields. The adapter requires `cell_category_column`
 outside `pooled`, `cell_category` only in `one`, and `cell_category_selection`
 only in `selected`. All three fields must be blank for `pooled`.
 
-The adapter does not add a second aggregation method, infer metadata fields,
-pool cell categories, or run a downstream statistical model. In selected/all mode,
+The adapter delegates pooling and category selection to the canonical function.
+In selected/all mode,
 it retains the root collection catalog and manifest plus every nested ordinary
 bundle so the downstream Limma collection route can validate and consume the
 complete collection.
@@ -87,7 +83,7 @@ complete collection.
 
 The Code Ocean environment's immutable identity and all current-candidate
 capsule runs remain **Pending**. Historical v1- and v2-runtime runs do not
-validate this interface-2/v3 candidate: raw run `1149091` and SCT run `1149544`
+validate the pooled-mode candidate: raw run `1149091` and SCT run `1149544`
 exercised the pre-v2 adapter, while Harmony run `1149333` failed and motivated
 the bridge/runtime correction. No cross-environment equivalence claim is made.
 

@@ -101,9 +101,9 @@ omix_pseudobulk_write_adapter_summary <- function(
     paste("Cell-category mode:", cell_category_mode),
     paste("Cell category:", if (nzchar(cell_category)) cell_category else "(not supplied)"),
     paste("Cell-category selection:", if (nzchar(cell_category_selection)) cell_category_selection else "(not supplied)"),
-    "Canonical module version: 0.6.0",
+    "Canonical module version: 0.7.0",
     "Canonical interface version: 2",
-    "Canonical source: bf27e1011cab40c608593b5cc3c997617a377ed2",
+    "Canonical source: 8bce112a5fe988564d10de73b3b471b4b9523445",
     paste0(
       "Published runtime: ghcr.io/nidap-community/omix-r-seurat-conversion@",
       "sha256:23dea282248fa4335c60f9b87538be04929acba67a10047267a0a31bd2e8391c"
