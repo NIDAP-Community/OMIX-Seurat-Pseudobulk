@@ -17,7 +17,7 @@ assert "selected-set, or all retained cell categories" in metadata_text
 # attached `/data` mount and as a visible, replaceable workflow input node.
 datasets = json.loads(Path(".codeocean/datasets.json").read_text())
 assert panel["datasets"] == [
-    {"id": "fc787e18-e381-42b8-ad91-be986796d813", "name": "Seurat Object"}
+    {"id": "a2511eea-c139-47b0-bc15-335b02ea7e24", "name": "Seurat Object"}
 ]
 assert [item["id"] for item in panel["datasets"]] == [
     item["id"] for item in datasets["attached_datasets"]
