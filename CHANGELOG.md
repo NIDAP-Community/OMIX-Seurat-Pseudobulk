@@ -30,7 +30,9 @@
 
 - Updated the environment definition, Dockerfile, deployment record and
   summary to r4.4.3-v4. The published image includes OmixSeurat 0.5.0.
-  Code Ocean import and validation remain pending.
+  Matched the Code Ocean generated Dockerfile checksum and environment
+  file formatting. The isolated runtime passed in Code Ocean. Representative
+  adapter validation and internal digest verification remain pending.
 
 - Updated the Code Ocean base-image selection and runtime provenance to the
   published `r-seurat-conversion:r4.4.3-v3` immutable image. This deployment

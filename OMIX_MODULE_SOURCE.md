@@ -26,8 +26,9 @@
 | Runtime verification evidence | [GitHub Actions run 50161959537](https://github.com/NIDAP-Community/OMIX/actions/runs/50161959537) |
 | Exact downstream handoff | [GitHub Actions run 50161965230](https://github.com/NIDAP-Community/OMIX/actions/runs/50161965230) |
 | Adapter-selected base image | `codeocean/omix-r-seurat-conversion:r4.4.3-v4` |
-| Code Ocean environment identity | **Pending** import and immutable resolution in Code Ocean; it is not inferred from GHCR. |
-| Capsule run | **Pending** representative validation of all three aggregation modes. |
+| Code Ocean environment identity | OMIX Seurat Conversion (4) deployed. The build log confirms the v4 tag. Internal registry digest **Pending** authenticated resolution. |
+| Isolated runtime check | Private verification capsule `9489825`, build log `7568114`, passing run `7568251` on 2026-12-17 (Code Ocean local date). |
+| Capsule run | **Pending** representative adapter validation of all three aggregation modes. |
 | Syncweaver mapping | `.syncweaver-lock.json` **Pending** generation by Syncweaver; the initial interim Harbor export and hashes are recorded below. |
 
 The source commit, canonical tag, adapter tag, public OCI digest, Code Ocean
@@ -56,10 +57,16 @@ single bundle alongside the existing label-specific modes.
 
 ## Pooled-mode runtime
 
-The published conversion image packages OmixSeurat 0.5.0. The public digest
-above identifies the Linux image verified by GitHub Actions. The internal
-Code Ocean tag must be imported and checked against that digest before
-deployment. The v3 environment lacks pooled-mode support.
+Code Ocean loaded `codeocean/omix-r-seurat-conversion:r4.4.3-v4` on
+Linux x86_64 with R 4.4.3, Seurat 5.3.0 and OmixSeurat 0.5.0. The private
+runtime check matched the lockfile SHA-256 and all 148 package versions.
+For 24 synthetic cells in eight donor/group profiles, RNA sums and Harmony
+and SCT bridge means matched direct calculations. One unannotated cell
+contributed its exact RNA counts in pooled mode.
+
+The build log reports the internal tag. The registry required authentication
+to read the manifest, so its digest remains unconfirmed. The check exercised
+the installed bridge only. The adapter still requires a separate platform run.
 
 ## Interface translation
 
@@ -82,7 +89,7 @@ complete collection.
 
 ## Platform-validation status
 
-The Code Ocean environment's immutable identity and all current-candidate
+The internal starter digest and representative adapter
 capsule runs remain **Pending**. Historical v1- and v2-runtime runs do not
 validate the pooled-mode candidate: raw run `1149091` and SCT run `1149544`
 exercised the pre-v2 adapter, while Harmony run `1149333` failed and motivated

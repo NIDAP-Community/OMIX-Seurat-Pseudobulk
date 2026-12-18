@@ -71,9 +71,9 @@ annotations. Clear any saved category settings first. Optional filters apply
 before pooling and the minimum-cell threshold applies to the combined profile.
 Pooled differences can reflect both cell composition and expression changes.
 
-**Deployment status** — This branch targets the v4 conversion runtime
-with OmixSeurat 0.5.0. Pooled runs require that image in Code Ocean.
-Import and platform validation are pending.
+**Deployment status** — OMIX Seurat Conversion (4) is deployed in Code Ocean.
+The isolated runtime check passed with OmixSeurat 0.5.0. Representative
+Pseudobulk capsule and workflow validation remain pending.
 
 The feature identifier is fixed to `GeneName` so that every output bundle
 matches the downstream OMIX DEG and Limma handoff contracts.
@@ -121,9 +121,8 @@ L2P Multi.
   [OMIX_MODULE_SOURCE.md](OMIX_MODULE_SOURCE.md)
 
 The managed function matches canonical module `0.7.0`, interface 2.
-The public GHCR digest and the imported Code Ocean environment identity
-require separate verification. Code Ocean import and current-candidate
-platform runs remain pending. Record the input asset, parameters, adapter
+The internal v4 tag and runtime checks are recorded in the source record.
+The internal registry digest and representative adapter runs remain pending. Record the input asset, parameters, adapter
 commit and verified runtime identity for each analysis.
 
 ## Troubleshooting and limitations

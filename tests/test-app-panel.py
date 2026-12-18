@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -114,7 +115,10 @@ for message in [
 
 environment = json.loads(Path(".codeocean/environment.json").read_text())
 assert environment["base_image"] == "codeocean/omix-r-seurat-conversion:r4.4.3-v4"
-dockerfile = Path("environment/Dockerfile").read_text().splitlines()
+# Code Ocean hashes the exact bytes following the generated Dockerfile header.
+header, body = Path("environment/Dockerfile").read_bytes().split(b"\n", 1)
+assert header.decode() == "# hash:sha256:" + hashlib.sha256(body).hexdigest()
+dockerfile = body.decode().splitlines()
 assert [line for line in dockerfile if line.startswith("FROM ")] == [
     "FROM $REGISTRY_HOST/" + environment["base_image"]
 ]

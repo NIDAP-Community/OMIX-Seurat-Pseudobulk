@@ -9,6 +9,7 @@ bash tests/run-tests.sh
 These checks cover R syntax, unambiguous RDS discovery, comma-separated
 parameter translation, all three canonical output-bundle routes, App Panel
 bindings, selected/all cell-category collection controls, v4 runtime selection,
+the Code Ocean Dockerfile checksum,
 adapter-summary provenance constants, and managed-source hashes.
 
 They do **not** restore a representative Seurat object or validate Code Ocean.
