@@ -16,8 +16,9 @@
 | Field | Recorded value |
 | --- | --- |
 | Adapter version | **Pending** — baseline tag not yet established. |
-| Adapter release tag | **Pending** representative platform validation and explicit approval. |
-| Platform release | **Pending** Code Ocean capsule creation, validation, and release approval. |
+| Adapter release tag | **Pending** version decision, workflow validation and explicit tag approval. The intended target is the validated adapter source below. |
+| Validated adapter source | [3fb8738ec49a89b5f467881d40e8916763f8352b](https://github.com/NIDAP-Community/OMIX-Seurat-Pseudobulk/commit/3fb8738ec49a89b5f467881d40e8916763f8352b) from [PR #8](https://github.com/NIDAP-Community/OMIX-Seurat-Pseudobulk/pull/8) |
+| Platform release | [OMIX Seurat Pseudobulk 3.0](https://poc-nci.codeocean.io/capsule/3545980/tree/v3), standard capsule, 2026-12-18 00:00 Eastern. Release ID `97f8cb90-12d1-41a4-9011-b4c4dd2b9fe5`, version `v3`. |
 | Canonical runtime profile | `r-seurat-conversion` |
 | Published OMIX runtime | `ghcr.io/nidap-community/omix-r-seurat-conversion:r4.4.3-v4`; immutable public identity `ghcr.io/nidap-community/omix-r-seurat-conversion@sha256:db759bef24f361f9da8788293252ab57d904646b92981e325db5cbcc8b65a98a` |
 | Runtime source commit | [`4c9227596b577d7714c6f813cf81ce6b8e6a5504`](https://github.com/NIDAP-Community/OMIX/commit/4c9227596b577d7714c6f813cf81ce6b8e6a5504) |
@@ -28,7 +29,7 @@
 | Adapter-selected base image | `codeocean/omix-r-seurat-conversion:r4.4.3-v4` |
 | Code Ocean environment identity | OMIX Seurat Conversion (4) deployed. The build log confirms the v4 tag. Internal registry digest **Pending** authenticated resolution. |
 | Isolated runtime check | Private verification capsule `9489825`, build log `7568114`, passing run `7568251` on 2026-12-17 (Code Ocean local date). |
-| Capsule run | **Pending** representative adapter validation of all three aggregation modes. |
+| Capsule run | [Development capsule 3139681](https://poc-nci.codeocean.io/capsule/3139681/tree), final RNA run `7569946` on 2026-12-17 at 23:59 Eastern. The released result contains the RNA counts bundle. |
 | Syncweaver mapping | `.syncweaver-lock.json` **Pending** generation by Syncweaver; the initial interim Harbor export and hashes are recorded below. |
 
 The source commit, canonical tag, adapter tag, public OCI digest, Code Ocean
@@ -66,7 +67,7 @@ contributed its exact RNA counts in pooled mode.
 
 The build log reports the internal tag. The registry required authentication
 to read the manifest, so its digest remains unconfirmed. The check exercised
-the installed bridge only. The adapter still requires a separate platform run.
+the installed bridge only. The representative adapter runs are documented below.
 
 ## Interface translation
 
@@ -89,11 +90,32 @@ complete collection.
 
 ## Platform-validation status
 
-The internal starter digest and representative adapter
-capsule runs remain **Pending**. Historical v1- and v2-runtime runs do not
-validate the pooled-mode candidate: raw run `1149091` and SCT run `1149544`
-exercised the pre-v2 adapter, while Harmony run `1149333` failed and motivated
-the bridge/runtime correction. No cross-environment equivalence claim is made.
+### Code Ocean 3.0
+
+The [merged adapter checks](https://github.com/NIDAP-Community/OMIX-Seurat-Pseudobulk/actions/runs/50227776754)
+passed. The following runs used the merged source on 2026-12-17 Eastern,
+with pooled mode, automatic assay and layer selection, and a 20-cell minimum.
+Each output matrix matched a direct calculation from the Seurat object.
+All five profile IDs aligned with both the input metadata and the downstream
+analysis output for each route.
+
+| Code Ocean run | Input and calculation | Local downstream verification |
+| --- | --- | --- |
+| `7569580`, final repeat `7569946` | Attached Chariou SingleR object, RNA counts | DEG Analysis, raw counts, voom precision weights |
+| `7569724` | Attached Chariou SingleR object, SCT means converted to log2 | Limma Analysis, `ebayes_trend` |
+| `7569861` | [SCWorkflow Chariou fixture](https://github.com/NIDAP-Community/SCWorkflow/blob/bb1fceba8e90b2e3eb3df0d4c6c8724cf84a3508/tests/testthat/fixtures/chariou_harmonized.rds), legacy Harmony expression means | Limma Analysis, `ebayes`, with a zero-variance warning |
+
+The attached Chariou SingleR Annotated Seurat Object was Code Ocean asset
+`a2511eea-c139-47b0-bc15-335b02ea7e24`. The Harmony run used a temporary
+input with SHA-256 `153aa5bea96c28fd85e36d6cc43dfb858c9c9ef24126bf05467d5365893cb4f9`.
+
+The RNA rerun reproduced all five bundle files byte-for-byte. The downstream
+checks used canonical OMIX CLIs on the downloaded bundles. The test grouping
+was used only for validation. Release 3.0 retains the original replaceable
+input, blank donor and group fields, and the `one` and `sum_counts` defaults.
+
+The internal registry digest, blank-workflow input replacement and downstream
+capsule runs remain **Pending**. The public digest and lockfile are recorded above.
 
 ## Canonical registration
 
