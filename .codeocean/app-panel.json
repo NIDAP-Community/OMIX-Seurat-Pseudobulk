@@ -3,8 +3,14 @@
 	"named_parameters": true,
 	"general": {
 		"title": "OMIX Seurat Pseudobulk",
-		"instructions": "Create donor-level expression bundles from a Seurat RDS. Choose one exact cell category, an ordered selected set, or all non-missing cell categories after any explicit cell filter. Upload one object with Seurat RDS, or attach one data asset containing exactly one .rds and leave the selector blank.\n\nUse sum_counts for raw pseudobulk counts sent to OMIX DEG Analysis. Use mean_harmony_corrected_expression or mean_sctransform_expression only for compatible corrected expression sent to OMIX Limma Analysis. In selected/all mode, keep the root collection manifest, profile catalog, and nested cell-category bundles together."
+		"instructions": "Create donor-level expression bundles from a Seurat RDS. Choose pooled to combine retained cells within each donor and group. Choose one, selected, or all to create category-specific profiles. Upload one object with Seurat RDS, or attach one data asset containing exactly one .rds and leave the selector blank.\n\nUse sum_counts for raw pseudobulk counts sent to OMIX DEG Analysis. Use mean_harmony_corrected_expression or mean_sctransform_expression only for compatible corrected expression sent to OMIX Limma Analysis. In selected/all mode, keep the root collection manifest, profile catalog, and nested cell-category bundles together."
 	},
+	"datasets": [
+		{
+			"id": "a2511eea-c139-47b0-bc15-335b02ea7e24",
+			"name": "Seurat Object"
+		}
+	],
 	"categories": [
 		{
 			"id": "input",
@@ -14,7 +20,7 @@
 		{
 			"id": "selection",
 			"name": "Cell Selection",
-			"description": "Choose one cell category, an ordered selected set, or all cell categories, then optionally apply a cell-level filter."
+			"description": "Choose how to group cells. The optional cell filter applies before aggregation in every mode."
 		},
 		{
 			"id": "aggregation",
@@ -58,29 +64,29 @@
 			"required": true
 		},
 		{
-			"id": "cell_category_column",
-			"category": "selection",
-			"name": "Cell-Category Metadata Column",
-			"param_name": "cell_category_column",
-			"description": "Exact cell-metadata column containing cell-category labels.",
-			"type": "text",
-			"value_type": "string",
-			"required": true
-		},
-		{
 			"id": "cell_category_mode",
 			"category": "selection",
 			"name": "Cell-Category Mode",
 			"param_name": "cell_category_mode",
-			"description": "one preserves the established single bundle; selected reads an ordered CellCategory selection table; all enumerates every non-missing label after filtering.",
+			"description": "Choose one for a single label, selected for a list, or all for separate bundles by label. Choose pooled to combine retained cells within each donor and group, including unannotated cells.",
 			"type": "list",
 			"value_type": "string",
 			"default_value": "one",
 			"extra_data": [
 				"one",
 				"selected",
-				"all"
+				"all",
+				"pooled"
 			]
+		},
+		{
+			"id": "cell_category_column",
+			"category": "selection",
+			"name": "Cell-Category Metadata Column",
+			"param_name": "cell_category_column",
+			"description": "Required for one, selected and all. Enter the exact column containing labels such as cell types or clusters. Leave blank for pooled.",
+			"type": "text",
+			"value_type": "string"
 		},
 		{
 			"id": "cell_category",

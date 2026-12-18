@@ -18,3 +18,30 @@ jobs:
           r-version: "4.4.3"
       - name: Run local adapter contract checks
         run: bash tests/run-tests.sh
+
+  pooled-integration:
+    runs-on: ubuntu-latest
+    needs: contract
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch the matching synthetic fixture generator
+        uses: actions/checkout@v4
+        with:
+          repository: NIDAP-Community/OMIX
+          ref: 8bce112a5fe988564d10de73b3b471b4b9523445
+          path: canonical
+          sparse-checkout: modules/OMIX-Seurat-Pseudobulk/tests/fixtures
+          persist-credentials: false
+      - name: Run pooled adapter tests in the published conversion image
+        env:
+          IMAGE: ghcr.io/nidap-community/omix-r-seurat-conversion@sha256:db759bef24f361f9da8788293252ab57d904646b92981e325db5cbcc8b65a98a
+        run: |
+          set -euo pipefail
+          docker run --rm --volume "$GITHUB_WORKSPACE:/adapter:ro" \
+            --workdir /adapter --entrypoint bash "$IMAGE" -ec '
+              Rscript -e "stopifnot(as.character(packageVersion(\"OmixSeurat\")) == \"0.5.0\")"
+              Rscript canonical/modules/OMIX-Seurat-Pseudobulk/tests/fixtures/generate_synthetic_seurat_fixture.R /tmp/fixture.rds
+              Rscript tests/test-pooled-adapter.R /tmp/fixture.rds
+            '

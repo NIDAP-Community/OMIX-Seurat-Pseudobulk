@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -12,12 +13,12 @@ panel = json.loads(panel_text)
 assert panel["named_parameters"] is True
 assert "help_text" not in panel_text
 metadata_text = Path("metadata/metadata.yml").read_text()
-assert "selected-set, or all retained cell categories" in metadata_text
+assert "Pool retained cells" in metadata_text and "one, selected or all" in metadata_text
 # A workflow-ready capsule declares the same representative asset both as an
 # attached `/data` mount and as a visible, replaceable workflow input node.
 datasets = json.loads(Path(".codeocean/datasets.json").read_text())
 assert panel["datasets"] == [
-    {"id": "fc787e18-e381-42b8-ad91-be986796d813", "name": "Seurat Object"}
+    {"id": "a2511eea-c139-47b0-bc15-335b02ea7e24", "name": "Seurat Object"}
 ]
 assert [item["id"] for item in panel["datasets"]] == [
     item["id"] for item in datasets["attached_datasets"]
@@ -29,8 +30,8 @@ expected = [
     "seurat_rds",
     "donor_column",
     "group_column",
-    "cell_category_column",
     "cell_category_mode",
+    "cell_category_column",
     "cell_category",
     "cell_category_selection",
     "metadata_columns",
@@ -73,13 +74,15 @@ for name, default in expected_defaults.items():
         actual,
     )
 
-for name in ["donor_column", "group_column", "cell_category_column"]:
+for name in ["donor_column", "group_column"]:
     assert by_name[name]["required"] is True
     assert "default_value" not in by_name[name]
 
 assert by_name["seurat_rds"]["type"] == "file"
 assert by_name["cell_category_mode"]["default_value"] == "one"
-assert by_name["cell_category_mode"]["extra_data"] == ["one", "selected", "all"]
+assert by_name["cell_category_mode"]["extra_data"] == ["one", "selected", "all", "pooled"]
+assert "required" not in by_name["cell_category_column"]
+assert "Leave blank for pooled" in by_name["cell_category_column"]["description"]
 assert by_name["cell_category"]["type"] == "text"
 assert "required" not in by_name["cell_category"]
 assert by_name["cell_category_selection"]["type"] == "file"
@@ -101,6 +104,8 @@ for collection_output in [
 ]:
     assert collection_output in result_names
 for message in [
+    "--cell_category_column is required outside pooled mode.",
+    "Omit --cell_category_column in pooled mode.",
     "--cell_category is required when --cell_category_mode one.",
     "--cell_category_selection is required when --cell_category_mode selected.",
     "--cell_category is only valid when --cell_category_mode one.",
@@ -109,7 +114,13 @@ for message in [
     assert message in main_text
 
 environment = json.loads(Path(".codeocean/environment.json").read_text())
-assert environment["base_image"] == "codeocean/omix-r-seurat-conversion:r4.4.3-v3"
-assert ":latest" not in environment["base_image"]
+assert environment["base_image"] == "codeocean/omix-r-seurat-conversion:r4.4.3-v4"
+# Code Ocean hashes the exact bytes following the generated Dockerfile header.
+header, body = Path("environment/Dockerfile").read_bytes().split(b"\n", 1)
+assert header.decode() == "# hash:sha256:" + hashlib.sha256(body).hexdigest()
+dockerfile = body.decode().splitlines()
+assert [line for line in dockerfile if line.startswith("FROM ")] == [
+    "FROM $REGISTRY_HOST/" + environment["base_image"]
+]
 
 print("OMIX Seurat Pseudobulk App Panel and runtime bindings passed")

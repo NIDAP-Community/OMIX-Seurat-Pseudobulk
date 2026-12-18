@@ -1,7 +1,7 @@
 # OMIX Seurat Pseudobulk — Code Ocean Adapter
 
-Create one donor-level expression bundle for one selected cell category, an ordered
-selected set, or all retained cell categories from a serialized Seurat object. This
+Create donor-level expression profiles from a Seurat object. Pool cells within
+each donor and experimental group, or generate separate profiles by category. This
 repository supplies the Code Ocean interface for the portable OMIX Seurat
 Pseudobulk module; it does not maintain a second aggregation implementation.
 
@@ -42,23 +42,38 @@ RDS. It never chooses an object by timestamp or directory order.
 
 The selected object must contain:
 
-- cell metadata columns for donor, experimental group, and cell category;
-- the exact cell-category value requested in one mode, or the selected/all labels
-  requested in collection mode; and
+- cell metadata columns for donor and experimental group;
+- a category column for `one`, `selected` and `all` modes, with the requested labels;
+  no category annotation is needed for `pooled`; and
 - the assay and layer required by the selected aggregation method.
 
 ## Run the analysis
 
 1. Provide the Seurat RDS.
-2. Enter the donor, group, and cell-category metadata column names. Choose
-   **Cell-Category Mode**: `one` requires one exact **Cell Category**; `selected`
-   requires an ordered CSV, TSV, or TXT file with exactly one `CellCategory`
-   column; `all` enumerates every non-missing label remaining after filtering.
+2. Enter the donor and experimental group metadata column names. Choose
+   **Cell-Category Mode** using the table below.
 3. Select the aggregation method. Keep `assay` and `layer` at `auto` unless
    the object uses a documented alternative.
 4. Optionally retain invariant donor-level metadata or apply one explicit
    cell-level filter.
 5. Run the capsule and keep the matrix, metadata, and manifest together.
+
+| Mode | Cell-Category Metadata Column | Cell Category | Selection File |
+| --- | --- | --- | --- |
+| `one` (default) | Required | One exact label | Blank |
+| `selected` | Required | Blank | Ordered CSV, TSV or TXT with one `CellCategory` column |
+| `all` | Required | Blank | Blank |
+| `pooled` | Blank | Blank | Blank |
+
+`all` creates separate bundles for non-missing labels. Choose `pooled` to create a
+single bundle with one profile for each donor and group, including cells without
+annotations. Clear any saved category settings first. Optional filters apply
+before pooling and the minimum-cell threshold applies to the combined profile.
+Pooled differences can reflect both cell composition and expression changes.
+
+**Deployment status** — OMIX Seurat Conversion (4) is deployed in Code Ocean.
+The isolated runtime check passed with OmixSeurat 0.5.0. Representative
+Pseudobulk capsule and workflow validation remain pending.
 
 The feature identifier is fixed to `GeneName` so that every output bundle
 matches the downstream OMIX DEG and Limma handoff contracts.
@@ -88,7 +103,7 @@ cell-category-by-group interaction model.
 | `Pseudobulk_Collection_Manifest.dcf` | Root collection routing/provenance record | OMIX Limma Analysis `cell_category_collection` route |
 | `Pseudobulk_Collection_Run_Summary.txt` | Collection selection and aggregation summary | Run audit |
 
-Treat these files as one coherent result bundle. In one mode, the ordinary
+Treat these files as one coherent result bundle. In one or pooled mode, the ordinary
 manifest is not optional when handing continuous Harmony or SCT means to OMIX
 Limma Analysis. In selected/all mode, preserve the root collection manifest,
 catalog, and complete `cell_categories/<stable-id>/` tree; the updated Limma
@@ -99,24 +114,16 @@ L2P Multi.
 
 - **Runtime profile:** `r-seurat-conversion`
 - **Published OMIX image:**
-  `ghcr.io/nidap-community/omix-r-seurat-conversion@sha256:23dea282248fa4335c60f9b87538be04929acba67a10047267a0a31bd2e8391c`
+  `ghcr.io/nidap-community/omix-r-seurat-conversion@sha256:db759bef24f361f9da8788293252ab57d904646b92981e325db5cbcc8b65a98a`
 - **Code Ocean selection:**
-  `codeocean/omix-r-seurat-conversion:r4.4.3-v3`
+  `codeocean/omix-r-seurat-conversion:r4.4.3-v4`
 - **Canonical source and pending platform evidence:**
   [OMIX_MODULE_SOURCE.md](OMIX_MODULE_SOURCE.md)
 
-Canonical module `0.6.0`, interface 2 adds the reviewed generic cell-category
-collection interface and records categories dropped after sparse-profile
-filtering.
-The adapter exports its managed function byte-for-byte and preserves the
-existing `r-seurat-conversion:r4.4.3-v3` runtime selection.
-
-The public GHCR digest and the imported Code Ocean environment identity are
-separate facts. The Code Ocean identity and all current-candidate platform
-runs remain pending until the v3 environment is imported, resolved, and used
-for the required validation. Historical v1 runs are not equivalence evidence
-for this candidate. Record the input-asset version, selected parameters,
-adapter commit, and complete runtime identity for a reproducible result.
+The managed function matches canonical module `0.7.0`, interface 2.
+The internal v4 tag and runtime checks are recorded in the source record.
+The internal registry digest and representative adapter runs remain pending. Record the input asset, parameters, adapter
+commit and verified runtime identity for each analysis.
 
 ## Troubleshooting and limitations
 

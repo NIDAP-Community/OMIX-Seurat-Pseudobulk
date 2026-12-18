@@ -5,10 +5,10 @@ import re
 from pathlib import Path
 
 
-expected_commit = "bf27e1011cab40c608593b5cc3c997617a377ed2"
-expected_hash = "4bb0d9760aad6283abba14930dcc3f0f54a41006faf5624dfa209cbaa6e9933e"
+expected_commit = "8bce112a5fe988564d10de73b3b471b4b9523445"
+expected_hash = "93b8568a812d29c7eab2828694601e5696b6f919a7172432ccbf6ed25e027eed"
 expected_runtime_digest = (
-    "sha256:23dea282248fa4335c60f9b87538be04929acba67a10047267a0a31bd2e8391c"
+    "sha256:db759bef24f361f9da8788293252ab57d904646b92981e325db5cbcc8b65a98a"
 )
 expected_lockfile_hash = (
     "a0af1162d74d10fcf8cda9313e67b9db575d72adc04ed9b9d56f4909d0b08b29"
@@ -35,11 +35,19 @@ assert source_record.count(f"`{expected_hash}`") >= 1
 assert "`R/Seurat_Pseudobulk.R`" in source_record
 assert "`code/functions/Seurat_Pseudobulk.R`" in source_record
 assert ".syncweaver-lock.json` **Pending** generation by Syncweaver" in source_record
-assert "ghcr.io/nidap-community/omix-r-seurat-conversion:r4.4.3-v3" in source_record
+assert "ghcr.io/nidap-community/omix-r-seurat-conversion:r4.4.3-v4" in source_record
 assert expected_runtime_digest in source_record
+assert "codeocean/omix-r-seurat-conversion:r4.4.3-v4" in source_record
+assert "OmixSeurat 0.5.0" in source_record
+assert "4c9227596b577d7714c6f813cf81ce6b8e6a5504" in source_record
+assert "https://github.com/NIDAP-Community/OMIX/actions/runs/50161965230" in source_record
+assert expected_runtime_digest in Path("README.md").read_text()
+workflow = Path(".github/workflows/adapter-checks.yml").read_text()
+assert "ref: " + expected_commit in workflow
+assert "ghcr.io/nidap-community/omix-r-seurat-conversion@" + expected_runtime_digest in workflow
 assert f"`{expected_lockfile_hash}`" in source_record
-assert "actions/runs/40106621939" in source_record
-assert "actions/runs/40110151312" in source_record
+assert "actions/runs/50156395360" in source_record
+assert "actions/runs/50161959537" in source_record
 assert "Code Ocean environment identity" in source_record
 assert "capsule runs remain **Pending**" in source_record
 

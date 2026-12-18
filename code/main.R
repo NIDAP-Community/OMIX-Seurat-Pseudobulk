@@ -12,8 +12,8 @@ option_list <- list(
   make_option("--seurat_rds", type = "character", default = "", help = "Optional explicit Seurat .rds; otherwise discover exactly one below /data"),
   make_option("--donor_column", type = "character", help = "Cell-metadata donor column"),
   make_option("--group_column", type = "character", help = "Cell-metadata experimental-group column"),
-  make_option("--cell_category_column", type = "character", help = "Cell-metadata cell-category column"),
-  make_option("--cell_category_mode", type = "character", default = "one", help = "one, selected, or all [default: %default]"),
+  make_option("--cell_category_column", type = "character", default = "", help = "Cell-category column required except in pooled mode"),
+  make_option("--cell_category_mode", type = "character", default = "one", help = "one, selected, all, or pooled [default: %default]"),
   make_option("--cell_category", type = "character", default = "", help = "One exact cell-category value for --cell_category_mode one"),
   make_option("--cell_category_selection", type = "character", default = "", help = "Ordered one-column CellCategory CSV, TSV, or TXT table for --cell_category_mode selected"),
   make_option("--metadata_columns", type = "character", default = "", help = "Optional comma-separated invariant donor-level metadata columns"),
@@ -31,20 +31,27 @@ option_list <- list(
 opt <- parse_args(OptionParser(
   usage = paste(
     "Usage: %prog --donor_column DONOR --group_column GROUP",
-    "--cell_category_column CELL_TYPE_COLUMN --cell_category_mode MODE [options]"
+    "[--cell_category_mode MODE] [options]"
   ),
   option_list = option_list,
   description = "Code Ocean adapter for canonical OMIX Seurat Pseudobulk."
 ))
 
-for (name in c("donor_column", "group_column", "cell_category_column")) {
+for (name in c("donor_column", "group_column")) {
   value <- opt[[name]]
   if (is.null(value) || length(value) != 1L || is.na(value) || !nzchar(trimws(value))) {
     stop("--", name, " is required.", call. = FALSE)
   }
 }
-if (!opt$cell_category_mode %in% c("one", "selected", "all")) {
-  stop("--cell_category_mode must be one, selected, or all.", call. = FALSE)
+pooled <- identical(opt$cell_category_mode, "pooled")
+if (pooled && nzchar(trimws(opt$cell_category_column))) {
+  stop("Omit --cell_category_column in pooled mode.", call. = FALSE)
+}
+if (!pooled && !nzchar(trimws(opt$cell_category_column))) {
+  stop("--cell_category_column is required outside pooled mode.", call. = FALSE)
+}
+if (!opt$cell_category_mode %in% c("one", "selected", "all", "pooled")) {
+  stop("--cell_category_mode must be one, selected, all, or pooled.", call. = FALSE)
 }
 if (identical(opt$cell_category_mode, "one") && !nzchar(trimws(opt$cell_category))) {
   stop("--cell_category is required when --cell_category_mode one.", call. = FALSE)
@@ -90,7 +97,7 @@ common_arguments <- list(
   seurat_rds = seurat_rds,
   donor_column = opt$donor_column,
   group_column = opt$group_column,
-  cell_category_column = opt$cell_category_column,
+  cell_category_column = if (pooled) NULL else opt$cell_category_column,
   metadata_columns = omix_pseudobulk_split_csv(opt$metadata_columns),
   cell_filter_column = cell_filter_column,
   cell_filter_values = cell_filter_values,
@@ -103,11 +110,10 @@ common_arguments <- list(
   output_dir = output_dir
 )
 
-if (identical(opt$cell_category_mode, "one")) {
-  result <- do.call(
-    omix_seurat_pseudobulk,
-    c(common_arguments, list(cell_category = opt$cell_category))
-  )
+if (opt$cell_category_mode %in% c("one", "pooled")) {
+  common_arguments$cell_category_mode <- opt$cell_category_mode
+  if (!pooled) common_arguments$cell_category <- opt$cell_category
+  result <- do.call(omix_seurat_pseudobulk, common_arguments)
   result_message <- paste(
     basename(result$matrix_path),
     basename(result$metadata_path),
